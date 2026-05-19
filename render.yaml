@@ -1,0 +1,48 @@
+services:
+  - type: web
+    name: blindbox-api
+    runtime: node
+    plan: starter
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PORT
+        value: 3000
+      - key: MONGODB_URI
+        sync: false
+      - key: REDIS_URL
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true
+      - key: JWT_EXPIRY
+        value: 7d
+      - key: OTP_EXPIRY
+        value: 300
+      - key: OTP_MAX_ATTEMPTS
+        value: 3
+      - key: CORS_ORIGIN
+        value: "*"
+      - key: MAX_DAILY_SPEND
+        value: 50000
+      - key: MIN_WITHDRAW
+        value: 1000
+      - key: SMS_PROVIDER
+        value: twilio
+      - key: TWILIO_ACCOUNT_SID
+        sync: false
+      - key: TWILIO_AUTH_TOKEN
+        sync: false
+      - key: TWILIO_PHONE_NUMBER
+        sync: false
+      - key: JAZZCASH_MERCHANT_ID
+        sync: false
+      - key: JAZZCASH_PASSWORD
+        sync: false
+      - key: JAZZCASH_INTEGRITY_SALT
+        sync: false
+      - key: EASYPAISA_MERCHANT_ID
+        sync: false
+      - key: EASYPAISA_PASSWORD
+        sync: false
